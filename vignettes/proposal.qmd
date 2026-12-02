@@ -1,5 +1,7 @@
 To the BST260 Teaching Team,
 
+# Section 1: Determining the association between Physical Activity and Depression among Adults using the NHANES Data
+
 For my first research question, I plan to use the NHANES to determine how physical activity and sleep behavior are associated with depression among adults aged (20-29), 
 (30-39), and (40-49). I then plan to analyze whether there are any observable trends in these impactful covariates between age groups to gain more  information on how 
 depression could potentially manifest throughout adulthood. This could help inform decision-making forquarto::quarto_render("vignettes/proposal.qmd" clinicians and the adults themselves in their lifestyle choices, or at the  very least make them aware of the impact their lifestyle has on their likelihood of depression. In the NHANES dataset, depression is  coded as an ordinal categorical outcome,where subjects reported the proportion of time in the last two weeks they experienced feelings of depression  and hopelessness. There are a large portion of NA values for subjects
@@ -9,6 +11,8 @@ measures the amount of sleep a subject gets per night. These three variables hav
 imputation method.  I have not considered which specific covariates to analyze yet, but I plan to utilize more lifestyle-oriented variables. For potential confounders, I could 
 include gender, socioeconomic status, education, BMI, employment status, and smoking status. I feel these all can be potential confounders for analyzing the effect between physical 
 activity and sleep behavior with depression.
+
+# Section 2: Analyzing gun legislation trends throughout history using RAND data
 
 For my second research question, I plan to use the RAND corporation data on firearms legislation to analyze policy trends throughout history in Southern vs. Northeastern states
 from 2000 onwards. Specifically, I will create line charts to analyze the effect (Restrictive vs. Permissive) and type of change (Implement, Modify, Repeal) to see whether 
