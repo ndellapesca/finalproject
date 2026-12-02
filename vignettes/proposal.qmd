@@ -4,7 +4,9 @@ To the BST260 Teaching Team,
 
 For my first research question, I plan to use the NHANES to determine how physical activity and sleep behavior are associated with depression among adults aged (20-29), 
 (30-39), and (40-49). I then plan to analyze whether there are any observable trends in these impactful covariates between age groups to gain more  information on how 
-depression could potentially manifest throughout adulthood. This could help inform decision-making clinicians and the adults themselves in their lifestyle choices, or at the very least make them aware of the impact their lifestyle has on their likelihood of depression. In the NHANES dataset, depression is  coded as an ordinal categorical outcome,where subjects reported the proportion of time in the last two weeks they experienced feelings of depression  and hopelessness. There are a large portion of NA values for subjects
+depression could potentially manifest throughout adulthood. This could help inform decision-making clinicians and the adults themselves in their lifestyle choices, 
+or at the very least make them aware of the impact their lifestyle has on their likelihood of depression. In the NHANES dataset, depression is coded as an ordinal categorical outcome,where subjects reported the proportion of time in the last two weeks they experienced feelings of depression  
+and hopelessness. There are a large portion of NA values for subjects
 younger than 18 (because they were not asked the question in the survey), but there are none for adults in the age  ranges I plan to analyze. For my covariates, PhysActive 
 measures whether the subject participates in moderate or vigorous physical activity, SleepTrouble measures whether a subject  experiences sleep difficulty, and SleepHrsNight 
 measures the amount of sleep a subject gets per night. These three variables have slight missingness, which I will have to determine the pattern of missingness to find an applicable 
@@ -24,4 +26,5 @@ values for any of the variables I plan on using. Furthermore, I could fit a regr
 all of the US instead of North vs. South). The dataset does not include much in terms of covariates, but including political composition, population, and population density as 
 possible confounders could help with analysis. This analysis can be important in determining how legislative priorities have changed throughout the “Modern Age” of the 2000s, 
 where political polarization, rising tensions towards gun control, and comprehensive media coverage may have changed policy implementation. I may also plan to compare this 
-behavior to previous years to see if there were changes as well. Prior legislature shows an large increase in gun legislation coupled with diverging policy trends between Northern and Southern states. I plan to expand on this by examining these changes in policy trends by effect type.
+behavior to previous years to see if there were changes as well. 
+Prior legislature shows an large increase in gun legislation coupled with diverging policy trends between Northern and Southern states. I plan to expand on this by examining these changes in policy trends by effect type.
