@@ -11,6 +11,7 @@ measures the amount of sleep a subject gets per night. These three variables hav
 imputation method.  I have not considered which specific covariates to analyze yet, but I plan to utilize more lifestyle-oriented variables. For potential confounders, I could 
 include gender, socioeconomic status, education, BMI, employment status, and smoking status. I feel these all can be potential confounders for analyzing the effect between physical 
 activity and sleep behavior with depression.
+Prior legislautre confirms an association between physical activity and lower risks of depression, I plan to expand on this by looking at differing age groups in adults for possible effect measure modification.
 
 # Section 2: Analyzing gun legislation trends throughout history using RAND data
 
@@ -23,4 +24,4 @@ values for any of the variables I plan on using. Furthermore, I could fit a regr
 all of the US instead of North vs. South). The dataset does not include much in terms of covariates, but including political composition, population, and population density as 
 possible confounders could help with analysis. This analysis can be important in determining how legislative priorities have changed throughout the “Modern Age” of the 2000s, 
 where political polarization, rising tensions towards gun control, and comprehensive media coverage may have changed policy implementation. I may also plan to compare this 
-behavior to previous years to see if there were changes as well.
+behavior to previous years to see if there were changes as well. Prior legislature shows an large increase in gun legislation coupled with diverging policy trends between Northern and Southern states. I plan to expand on this by examining these changes in policy trends by effect type.
