@@ -1,10 +1,13 @@
-pandoc: 3.8.3
+pandoc: 3.6.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  GUNLEG: GUNLEG.html
   instructions: instructions.html
+  NHANES: NHANES.html
+  references: references.html
   stubs: stubs.html
-last_built: 2026-11-16T19:55Z
+last_built: 2026-12-18T22:17Z
 urls:
   reference: https://github.com/vjcitn/bst260project-template/reference
   article: https://github.com/vjcitn/bst260project-template/articles

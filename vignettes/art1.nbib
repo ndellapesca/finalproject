@@ -1,0 +1,159 @@
+PMID- 35416941
+OWN - NLM
+STAT- MEDLINE
+DCOM- 20220603
+LR  - 20260127
+IS  - 2168-6238 (Electronic)
+IS  - 2168-622X (Print)
+IS  - 2168-622X (Linking)
+VI  - 79
+IP  - 6
+DP  - 2022 Jun 1
+TI  - Association Between Physical Activity and Risk of Depression: A Systematic Review 
+      and Meta-analysis.
+PG  - 550-559
+LID - 10.1001/jamapsychiatry.2022.0609 [doi]
+AB  - IMPORTANCE: Depression is the leading cause of mental health-related disease 
+      burden and may be reduced by physical activity, but the dose-response 
+      relationship between activity and depression is uncertain. OBJECTIVE: To 
+      systematically review and meta-analyze the dose-response association between 
+      physical activity and incident depression from published prospective studies of 
+      adults. DATA SOURCES: PubMed, SCOPUS, Web of Science, PsycINFO, and the reference 
+      lists of systematic reviews retrieved by a systematic search up to December 11, 
+      2020, with no language limits. The date of the search was November 12, 2020. 
+      STUDY SELECTION: We included prospective cohort studies reporting physical 
+      activity at 3 or more exposure levels and risk estimates for depression with 3000 
+      or more adults and 3 years or longer of follow-up. DATA EXTRACTION AND SYNTHESIS: 
+      Data extraction was completed independently by 2 extractors and cross-checked for 
+      errors. A 2-stage random-effects dose-response meta-analysis was used to 
+      synthesize data. Study-specific associations were estimated using generalized 
+      least-squares regression and the pooled association was estimated by combining 
+      the study-specific coefficients using restricted maximum likelihood. MAIN 
+      OUTCOMES AND MEASURES: The outcome of interest was depression, including (1) 
+      presence of major depressive disorder indicated by self-report of physician 
+      diagnosis, registry data, or diagnostic interviews and (2) elevated depressive 
+      symptoms established using validated cutoffs for a depressive screening 
+      instrument. RESULTS: Fifteen studies comprising 191 130 participants and 
+      2 110 588 person-years were included. An inverse curvilinear dose-response 
+      association between physical activity and depression was observed, with steeper 
+      association gradients at lower activity volumes; heterogeneity was large and 
+      significant (I2 = 74%; P < .001). Relative to adults not reporting any activity, 
+      those accumulating half the recommended volume of physical activity (4.4 marginal 
+      metabolic equivalent task hours per week [mMET-h/wk]) had 18% (95% CI, 13%-23%) 
+      lower risk of depression. Adults accumulating the recommended volume of 8.8 mMET 
+      hours per week had 25% (95% CI, 18%-32%) lower risk with diminishing potential 
+      benefits and higher uncertainty observed beyond that exposure level. There were 
+      diminishing additional potential benefits and greater uncertainty at higher 
+      volumes of physical activity. Based on an estimate of exposure prevalences among 
+      included cohorts, if less active adults had achieved the current physical 
+      activity recommendations, 11.5% (95% CI, 7.7%-15.4%) of depression cases could 
+      have been prevented. CONCLUSIONS AND RELEVANCE: This systematic review and 
+      meta-analysis of associations between physical activity and depression suggests 
+      significant mental health benefits from being physically active, even at levels 
+      below the public health recommendations. Health practitioners should therefore 
+      encourage any increase in physical activity to improve mental health.
+FAU - Pearce, Matthew
+AU  - Pearce M
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+FAU - Garcia, Leandro
+AU  - Garcia L
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+AD  - Centre for Public Health, Institute of Clinical Sciences, Queen's University 
+      Belfast, Belfast, Northern Ireland.
+FAU - Abbas, Ali
+AU  - Abbas A
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+FAU - Strain, Tessa
+AU  - Strain T
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+FAU - Schuch, Felipe Barreto
+AU  - Schuch FB
+AD  - Department of Sports Methods and Techniques, Federal University of Santa Maria, 
+      Santa Maria, Brazil.
+FAU - Golubic, Rajna
+AU  - Golubic R
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+AD  - Cambridge University Hospitals NHS Foundation Trust, Cambridge, England.
+FAU - Kelly, Paul
+AU  - Kelly P
+AD  - Physical Activity for Health Research Centre, Institute of Sport Physical 
+      Education and Health Science, University of Edinburgh, Edinburgh, Scotland.
+FAU - Khan, Saad
+AU  - Khan S
+AD  - University of Cambridge School of Clinical Medicine, Addenbrooke's Treatment 
+      Centre, Cambridge Biomedical Campus, Cambridge, England.
+FAU - Utukuri, Mrudula
+AU  - Utukuri M
+AD  - University of Cambridge School of Clinical Medicine, Addenbrooke's Treatment 
+      Centre, Cambridge Biomedical Campus, Cambridge, England.
+FAU - Laird, Yvonne
+AU  - Laird Y
+AD  - Prevention Research Collaboration, Sydney School of Public Health, Faculty of 
+      Medicine and Health, The University of Sydney, Sydney, New South Wales, 
+      Australia.
+AD  - Charles Perkins Centre, The University of Sydney, Sydney, New South Wales, 
+      Australia.
+FAU - Mok, Alexander
+AU  - Mok A
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+AD  - Singapore Institute for Clinical Sciences, Agency for Science, Technology and 
+      Research, Singapore.
+FAU - Smith, Andrea
+AU  - Smith A
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+FAU - Tainio, Marko
+AU  - Tainio M
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+AD  - Sustainable Urban Programme, The Finnish Environment Institute, Helsinki, 
+      Finland.
+AD  - Systems Research Institute, Polish Academy of Sciences, Warsaw, Poland.
+FAU - Brage, Søren
+AU  - Brage S
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+FAU - Woodcock, James
+AU  - Woodcock J
+AD  - MRC Epidemiology Unit, University of Cambridge, Cambridge, England.
+LA  - eng
+GR  - MC_UU_00006/4/MRC_/Medical Research Council/United Kingdom
+GR  - MC_UU_12015/3/MRC_/Medical Research Council/United Kingdom
+GR  - MR/K023187/1/MRC_/Medical Research Council/United Kingdom
+GR  - MR/P02663X/1/MRC_/Medical Research Council/United Kingdom
+PT  - Journal Article
+PT  - Meta-Analysis
+PT  - Research Support, Non-U.S. Gov't
+PT  - Systematic Review
+PL  - United States
+TA  - JAMA Psychiatry
+JT  - JAMA psychiatry
+JID - 101589550
+SB  - IM
+MH  - Adult
+MH  - *Depression/epidemiology
+MH  - *Major Depressive Disorder/diagnosis/epidemiology
+MH  - Exercise
+MH  - Humans
+MH  - Prospective Studies
+PMC - PMC9008579
+COIS- Conflict of Interest Disclosures: Dr Garcia reported grants and nonfinancial 
+      support from the Medical Research Council and nonfinancial support from the 
+      British Heart Foundation, Cancer Research UK, Economic and Social Research 
+      Council, National Institute for Health Research, and Wellcome Trust during the 
+      conduct of the study. Dr Brage reported grants from the Medical Research Council 
+      (core program grant) during the conduct of the study. Dr Woodcock reported grants 
+      from the Medical Research Council, European Research Council, Wellcome Trust, 
+      British Heart Foundation, Economic and Social Research Council, Cancer Research 
+      UK, and Department of Health during the conduct of the study. No other 
+      disclosures were reported.
+EDAT- 2022/04/14 06:00
+MHDA- 2022/06/07 06:00
+PMCR- 2022/04/13
+CRDT- 2022/04/13 12:14
+PHST- 2022/04/14 06:00 [pubmed]
+PHST- 2022/06/07 06:00 [medline]
+PHST- 2022/04/13 12:14 [entrez]
+PHST- 2022/04/13 00:00 [pmc-release]
+AID - 2790780 [pii]
+AID - yoi220016 [pii]
+AID - 10.1001/jamapsychiatry.2022.0609 [doi]
+PST - ppublish
+SO  - JAMA Psychiatry. 2022 Jun 1;79(6):550-559. doi: 10.1001/jamapsychiatry.2022.0609.

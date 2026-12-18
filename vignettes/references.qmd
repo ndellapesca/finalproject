@@ -1,0 +1,18 @@
+---
+title: "bib"
+format: html
+editor: visual
+---
+
+```{r}
+library(rbibutils)
+
+```
+
+```{r}
+rbibutils::bibConvert( "art1.nbib", "art1.bib", informat = "nbib", outformat = "bibtex" )
+```
+
+```{r}
+rbibutils::bibConvert( "art2.nbib", "art2.bib", informat = "nbib", outformat = "bibtex" )
+```

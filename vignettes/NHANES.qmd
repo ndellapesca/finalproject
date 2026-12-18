@@ -1,0 +1,230 @@
+---
+title: "NHANES"
+format: html
+editor: visual
+---
+
+# Introduction
+
+Sleep trouble has been a prevalent issue in America affecting many Americans. The CDC reports that in 2020, 14.5% of adults experienced difficulty falling asleep most days or every day in the past 30 days. The effects of sleep deprivation and poor sleep quality have been a widely studied affliciton, leading to both long and short term worsening physical, mental, and cognitive health. On the other hand, physical exercise has been known to have a plethora of health benefits and is widely recommended for all ages (especially aging adults) by physicians. Xie et al (2021) reports that exercise interventions significantly improved sleep quality in adults in a meta-analysis of 22 randomized controlled trials. In this short research project, I plan to examine the relationship between physical exercise and sleep trouble in different groups of adults (20-29, 30-39, 40-49, 50-59), to see how these relationships change as adults age. To do this, I will fit a logistic regression with several covariates that attempt to condition on the socioeconomic status of adults.
+
+```{r}
+library(NHANES)
+library(dplyr)
+library(tidyverse)
+library(ggplot2)
+library(glmnet)
+library(table1)
+library(mice)
+```
+
+```{r}
+dat <- NHANES
+```
+
+# Data Cleaning
+
+```{r}
+#as.factor(dat$AgeDecade)
+dat <- dat %>% filter(AgeDecade %in% c(" 20-29", " 30-39" , " 40-49", " 50-59"))
+```
+
+```{r}
+#Looking at Missingness, there isn't any in my variables of interest, will check additional potential confounders/variables later
+sum(is.na(dat$PhysActive))
+sum(is.na(dat$SleepTrouble))
+sum(is.na(dat$AgeDecade))
+```
+
+We see there is no missingness in our three variables of interest, which helps our statistical analysis tremendously!
+
+# EDA
+
+It's important to define our variavles so we understand what we're actually working with. The NHANES dataset defines our outcome and exposure as follows.
+
+SleepTrouble: Participant has told a doctor or other health professional that they had trouble sleeping. Reported for participants aged 16 years and older. Coded as `Yes` or `No`.
+
+PhysActive: Participant does moderate or vigorous-intensity sports, fitness or recreational activities (Yes or No). Reported for participants 12 years or older.
+
+Wow, this is already nuanced. These are self-reported scores, and sleep trouble is only for people who went to a doctor or health professional, this can introduce selection bias into our dataset. People with better access to healthcare may be more likely to report sleep trouble to a doctor. People with severe cases are also more likely to report to a doctor, while mild cases go unchecked. This is interesting.
+
+```{r}
+count_2 <- nrow(dat %>% filter(AgeDecade == " 20-29"))
+count_3 <- nrow(dat %>% filter(AgeDecade == " 30-39"))
+count_4 <- nrow(dat %>% filter(AgeDecade == " 40-49"))
+count_5 <- nrow(dat %>% filter(AgeDecade == " 50-59"))
+```
+
+There are 1356, 1338, 1398, 1304, subjects aged 20-29, 30-39, 40-49, and 50-59 respectively. An even spread with a large number of subjects in each category should help ease our statistical analysis.
+
+Let's get a sense of our data and the prevalence of exercise and sleep trouble among adults.
+
+```{r}
+dat %>% group_by(AgeDecade) %>% summarize(prop = mean(PhysActive == "Yes")) %>% ggplot(aes(x = AgeDecade, y = prop)) + geom_col(fill = "darkgreen") +
+  scale_y_continuous(labels = scales::percent) + labs(x = "Age Group", y = "% Sleep Trouble", title = "Prevalence of Physical Activity Among Age Groups")
+dat %>% group_by(AgeDecade) %>% summarize(prop = mean(SleepTrouble == "Yes")) %>% ggplot(aes(x = AgeDecade, y = prop)) + geom_col(fill = "maroon") +
+  scale_y_continuous(labels = scales::percent) + labs(x = "Age Group", y = "% Sleep Trouble", title = "Prevalence of Sleep Trouble Among Age Groups")
+```
+
+We have two plots that show the proportion of sleep trouble and exercise by age group. We see two trends here. As adults get older, they tend to exercise less and experience more sleep trouble. Could there be a possible causal relationship here? Maybe. It seems plausible that exercise may lead to higher sleep quality.
+
+```{r}
+ggplot(data = dat, aes(x = AgeDecade, fill = PhysActive)) + geom_bar() + facet_wrap(~SleepTrouble) + labs(x = "Age Group", y = "Number of Subjects", title = "Proportion of Physically Active Adults with Sleep Trouble\n vs. No Sleep Trouble by Age Group")
+```
+
+This is a plot of proportion of adults who are physically active stratified by whether they experienced sleep trouble. From this graph we can see some trends. The first being that a smaller proportion of adults in every age group experience sleep trouble. Next, there seems to be a consistent trend in exercise as adults get older among those who don't have sleep trouble, while there is a larger proportion of adults aged 40-49 and 50-59 who don't exercise among those who have sleep trouble, which could indicate a potential trend of exercise being negatively associated with sleep trouble among older adults. Additionally, adults aged 40-49 and 50-59 had a higher number of people experiencing sleep trouble.
+
+```{r}
+dat %>%
+  group_by(AgeDecade, PhysActive) %>% summarize(prop = mean(SleepTrouble == "Yes")) %>% ggplot(aes(x = AgeDecade, y = prop, color = PhysActive, group = PhysActive)) + geom_line() + geom_point() + scale_y_continuous(labels = scales::percent) + labs(x = "Age Group", y = "Sleep Trouble Proportion", color = "Physically Active")
+```
+
+This graph shows the proportion of those experiencing sleep trouble stratified by exercise category more clearly. We see consistent proportions up until adults aged 50-59, where sleep trouble increases among those who are not physically active. This sparks an interesting trend that's worth investigating.
+
+# Preliminary Regressions
+
+Next, I will run regressions of exercise and age decade on sleep trouble without additional confounders/covariates to observe baseline trends and get a sense of the relationships.
+
+```{r}
+lm1 <- glm(SleepTrouble ~ PhysActive + AgeDecade + PhysActive:AgeDecade, data = dat, family = "binomial")
+summary(lm1)
+```
+
+From this preliminary logistic regression, we see that 40-49 and 50-59 year olds have a significant negative association with sleep trouble, while younger adults do not. To interpet these results, compared to the base group of 20-29 year olds, 40-49 and 50-59 year olds have 1.66 and 2.47 times the odds of experiencing sleep trouble, respectively. There is not a significant effect for exercise, which can either point to no effect or potential confounders. Additionally, there does not appear to be effect measure modification of age on the relationship between exercise and sleep trouble, which is interesting to note.
+
+Next, I will aim to identify potential variables to include in my model that could be associated with both sleep trouble and physical exercise. Including additional covariates can help us understand more about the relationship between these three variables, and identify potential confounders that mitigate or accentuate the effects we saw above.
+
+# Variable Selection
+
+Utilizing domain knowledge, I will include Sex, Race, Poverty, Education, BMI, General Health, and Depression. I feel that all of these variables could be associated with sleep trouble and exercise in meaningful ways. Depression and General Health seem especially important as they could be potential confounders. For example, I could see depression causing someone to exercise less and have a higher likelihood of sleep trouble, which opens a whole new avenue of examining the association between the two.
+
+```{r}
+dat <- dat %>% select("Sex", "AgeDecade", "PhysActive", "SleepTrouble", "Race1", "Poverty", "BMI", "Education", "HealthGen", "Depressed")
+```
+
+Let's quickly define the vague/complex ones
+
+Sex: Sex of study participant coded as `male` or `female`
+
+Race: Reported race of study participant: Mexican, Hispanic, White, Black, or Other.
+
+Education: Educational level of study participant Reported for participants aged 20 years or older. One of `8thGrade`, `9-11thGrade`, `HighSchool`, `SomeCollege`, or `CollegeGrad`.
+
+Poverty: A ratio of family income to poverty guidelines. Smaller numbers indicate more poverty
+
+BMI: Body mass index (weight/height2 in kg/m2). Reported for participants aged 2 years or older.
+
+HealthGen: Self-reported rating of participant's health in general Reported for participants aged 12 years or older. One of `Excellent`, `Vgood`, `Good`, `Fair`, or `Poor`.
+
+Depressed: Self-reported number of days where participant felt down, depressed or hopeless. Reported for participants aged 18 years or older. One of `None`, `Several`, `Majority` (more than half the days), or `AlmostAll`.
+
+Let's see the proportion of missing variables in each
+
+```{r}
+vars <- c("SleepTrouble", "PhysActive", "AgeDecade",
+          "Sex", "Race1", "Poverty", "Education",
+          "HealthGen", "Depressed")
+
+df <- dat[, vars]
+
+sort(colMeans(is.na(df)) * 100, decreasing = TRUE)
+```
+
+We see that Depressed, General Health, and Poverty all have significant missingness (\>5%) with 11.93%, 11.75%, and 7.12%, respectively. Let's compare individuals with missing vs. not missing data to see if there's a trend. It is important to mention that our outcome and exposures of interest do not contain missing values.
+
+```{r}
+df$Missing <- factor(
+  !complete.cases(df[, vars]),
+  levels = c(FALSE, TRUE),
+  labels = c("Complete", "Incomplete")
+)
+
+table1(
+  ~ AgeDecade + Sex + Race1 + PhysActive + SleepTrouble | Missing,
+  data = df,
+  overall = FALSE,
+  transpose = FALSE
+)
+```
+
+We see that missingness differs mostly between races for complete and incomplete subjects, but not for the other variables. This can indicate that our data is MAR as opposed to MCAR. We will utilize multiple imputation through MICE.
+
+# Imputation
+
+```{r}
+imp <- mice(dat, m = 10, maxit = 10, seed = 260)
+
+```
+
+I chose these values semi-arbitrarily, utilizing baseline R documentation and general tips. I extended m (number of generated imputed datasets) from 5 to 10 to bolster robustness. A whole project could be dedicated to this method, but for now we will just establish a baseline. Now, we will run a regression on our pooled datasets.
+
+```{r}
+lm2 <- with(imp, glm(SleepTrouble ~ PhysActive + AgeDecade + PhysActive:AgeDecade + Sex + Race1 + Poverty + Education + HealthGen + Depressed, family = binomial))
+pooled_results <- pool(lm2)
+summary(pooled_results)
+```
+
+```{r}
+summary(pooled_results, conf.int = TRUE, exponentiate = TRUE)
+```
+
+# Results
+
+Let's compare our MICE data to the complete case analysis for robustness
+
+```{r}
+lm3 <- glm(SleepTrouble ~ PhysActive + AgeDecade + PhysActive:AgeDecade + Sex + Race1 + Poverty + Education + HealthGen + Depressed, data = dat, family = "binomial")
+```
+
+```{r}
+summary(pooled_results, conf.int = TRUE, exponentiate = TRUE)
+broom::tidy(lm3, conf.int = TRUE, exponentiate = TRUE)
+```
+
+```{r}
+#Disclaimer: This is not my code. I was able to get both tables, but did not know how to present them in an effective manner. I used AI to construct this nice table that compares them
+mi <- summary(pooled_results, conf.int = TRUE, exponentiate = TRUE)
+
+cc <- broom::tidy(lm3, conf.int = TRUE, exponentiate = TRUE)
+
+if (!"conf.low" %in% names(mi)) {
+  mi <- mi %>%
+    rename(conf.low = `2.5 %`, conf.high = `97.5 %`)
+}
+results <- bind_rows(
+  "Multiple Imputation" = mi,
+  "Complete Case" = cc,
+  .id = "Model"
+)
+
+results %>%
+  filter(term != "(Intercept)") %>%
+  mutate(
+    OR_CI = sprintf("%.2f (%.2f, %.2f)",
+                    estimate, conf.low, conf.high)
+  ) %>%
+  select(term, Model, OR_CI) %>%
+  pivot_wider(names_from = Model, values_from = OR_CI) %>%
+  knitr::kable(
+    col.names = c("Variable",
+                  "Multiple Imputation OR (95% CI)",
+                  "Complete Case OR (95% CI)"),
+    caption = "Comparison of Logistic Regression Results"
+  )
+```
+
+Above is a nice table comparing our logistic regression model on our complete cases and multiple imputation datasets. There are a number of interesting results. Firstly, exercise is insignificant in both. (Yes, they have opposing effects with one being above 1 and the other being below, but both overlap with 1 so it is hard to gauge any statistical reasoning. The only significant age group variable was 50-59, where they had 2.00 and 1.52 times the odds of sleep trouble compared to 20-29 year olds. (First estimate is MI, second is CC) We see an interesting dynamic in males, where they have 0.65 times the odds of sleep trouble than females which is consistent in both models. All races except other were significant when compared to the baseline of Black, with Hispanic and Mexicans experiencing lesser odds and Whites experiencing higher odds. Poverty remained insignificant in both models. We see an increasing trend in education, where higher levels of education indicated increasing odds of sleep trouble. As mentioned before, sleep trouble was defined as a history of self-reporting to a physician. In terms of general health, we see a decreasing relationship, where poorer health individuals had significantly higher odds of experiencing sleep trouble. For example, people with poor health had 4.18 and 5.07 times the odds of experiencing sleep trouble compared to those in excellent health, which is an enormous effect. We see a similar trend for depression, where people who have depression most days had 3.66 and 3.70 times the odds of experiencing sleep trouble as people who did have depression. We don't see any evidence of effect measure modification, as all three interaction terms remained insignificant.
+
+# Discussion
+
+We've seen a lot of interesting trends in our data, and some disparities between our two models. While our model did not have missingness in the outcome, it had (\>5%) for our depression, general health, and poverty variables which were shown to be significant in examining the relationship between age, exercise, and physical activitiy. In terms of this effect, we only observed that 50-59 had 2.00 and 1.52 times the odds of sleep trouble compared to 20-29 year olds. There does not appear to be a significant relationship between exercise and sleep trouble themselves, however this does not rule out possible mediators. For example, exercise is known to increase general health, which was very significantly negatively associated with sleep trouble, so including it in our model could explain the washed effect. We saw disparities between race, education, and poverty levels which point towards inequitable healthcare access. A great avenue of future research would be examining this healthcare access and how it affects patient outcomes, as marginalized groups are known to have lesser access to clinics, physicians, and treatments that may cause serious adverse health effects. Of course, one must take these findings with a grain of salt, but the overall objective of this project has been measured (using the assumptions and chosen statistical methodologies) finding no association between exercise and sleep trouble, and only a moderate negative relationship for adults aged 50-59.
+
+# Limitations
+
+There are several limitations in this analysis that can hinder validity and interpretable, unbiased results. First, this was my first time utilizing MICE imputation, and the discrepancies between my pooled regression and complete case regression coefficients may jeopardize validity in the entire analysis. While they did agree on most coefficients, with most significant results staying significant and viceversa for insignificant, a set of fresh eyes would be great in analyzing this method. Missing observations may have systematically differed from nonmissing ones. Secondly, there may be more covariates that need to be included that significantly effect sleep trouble, age, exercise, or any combination of the three. There are some interesting relationships between the variables as well. For example, general health may act as a mediator betweene exercise and sleep trouble, while also reducing the likelihood of depression. These complex, bi-directional relationships between the variables may call for a more sophisticated method of variable selection and regression.
+
+# Reference
+
+Adjaye-Gbewonyo D, Ng AE, Black LI. Sleep difficulties in adults: United States, 2020. NCHS Data Brief, no 436. Hyattsville, MD: National Center for Health Statistics. 2022. DOI: <https://dx.doi.org/10.15620/cdc:117490>.
+
+Xie Y, Liu S, Chen XJ, Yu HH, Yang Y, Wang W. Effects of Exercise on Sleep Quality and Insomnia in Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. Front Psychiatry. 2021 Jun 7;12:664499. doi: 10.3389/fpsyt.2021.664499. PMID: 34163383; PMCID: PMC8215288.
